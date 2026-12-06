@@ -105,8 +105,8 @@ tr:last-child td { border-bottom: 0; }
 th:last-child, td:last-child { border-right: 0; }
 td:first-child { width: 4ch; }
 
-/* the stats card is white-on-dark; screen-blend it so only its lines print onto the sheet */
-.print { display: block; width: 100%; max-width: 840px; height: auto; filter: grayscale(1) brightness(1.5) contrast(1.15); mix-blend-mode: screen; border: 2px solid var(--line); }
+/* the stats card is itself a blueprint sheet, drawn by the profile repo's workflow */
+.print { display: block; width: 100%; max-width: 840px; height: auto; }
 
 .links { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-family: var(--mono); font-size: 17px; }
 
