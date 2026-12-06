@@ -1,0 +1,135 @@
+/* Amber-phosphor terminal, in coffee tones. `theme green` swaps the phosphor. */
+:root {
+  --bg: #15100c;        /* espresso */
+  --surface: #1f1711;   /* roast */
+  --line: #3a2c20;
+  --text: #e9d9c0;      /* crema */
+  --dim: #a08a6e;
+  --accent: #ffb000;    /* amber phosphor */
+  --cool: #7fd1c2;      /* links and things you can run */
+  --hot: #ff7a45;       /* errors */
+  --glow: rgba(255, 176, 0, .35);
+  --bar-h: 52px;
+}
+:root[data-theme="green"] {
+  --bg: #0a100c; --surface: #111a14; --line: #223327;
+  --text: #cfe6d2; --dim: #7d9a84; --accent: #4dfa86;
+  --cool: #9ad7ff; --hot: #ff8a6a; --glow: rgba(77, 250, 134, .3);
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg); color-scheme: dark; }
+body {
+  margin: 0;
+  font-family: "Martian Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-stretch: 87.5%;
+  font-weight: 350;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+/* faint scanlines over everything */
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 5;
+  background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, .13) 2px 3px);
+}
+
+#term {
+  max-width: 92ch;
+  padding: clamp(20px, 5vw, 56px) clamp(16px, 5vw, 56px) calc(var(--bar-h) + 40px);
+  min-height: 100vh;
+}
+
+.motd h1 {
+  margin: 0;
+  font-size: clamp(72px, 21vw, 232px);
+  font-stretch: 112.5%;
+  font-weight: 800;
+  line-height: .9;
+  letter-spacing: -.06em;
+  color: var(--accent);
+  text-shadow: 0 0 28px var(--glow), 0 0 2px var(--accent);
+  margin-left: -.05em;
+}
+.motd p { margin: 18px 0 34px; max-width: 58ch; color: var(--dim); }
+
+a { color: var(--cool); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+/* scrollback */
+.entry { margin: 0 0 20px; }
+.entry > .echo { color: var(--text); font-weight: 600; word-break: break-word; }
+.prompt, .echo .p { color: var(--dim); font-weight: 350; white-space: nowrap; }
+.prompt .who, .echo .who { color: var(--accent); }
+.block { max-width: 76ch; }
+.block p { margin: 0 0 10px; }
+.block p:last-child { margin-bottom: 0; }
+.dim { color: var(--dim); }
+.err { color: var(--hot); }
+.ok { color: var(--accent); }
+.run {
+  font: inherit; color: var(--cool); background: none; border: 0; padding: 0; cursor: pointer;
+  text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 4px;
+}
+.run:hover { color: var(--accent); }
+
+.rows { display: grid; grid-template-columns: max-content 1fr; gap: 2px 3ch; margin: 0; }
+.rows dt { color: var(--accent); }
+.rows dd { margin: 0; }
+
+.repos { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.repos .meta { color: var(--dim); }
+.repos .desc { display: block; }
+
+.figure { margin: 0; }
+.figure img {
+  display: block; width: 100%; max-width: 840px; height: auto; border-radius: 10px;
+  /* the stats card is drawn for GitHub's palette; tint it to this screen's phosphor */
+  filter: sepia(1) saturate(2.2) hue-rotate(-12deg) brightness(.95);
+}
+:root[data-theme="green"] .figure img { filter: none; }
+.figure figcaption { margin-top: 10px; color: var(--dim); }
+
+pre.art { margin: 0 0 10px; font: inherit; line-height: 1.25; color: var(--accent); }
+
+/* live prompt */
+#line { display: flex; gap: 1ch; align-items: baseline; }
+#cmd {
+  flex: 1; min-width: 0; font: inherit; font-weight: 600; color: var(--text);
+  background: none; border: 0; padding: 0; caret-color: var(--accent);
+}
+#cmd:focus { outline: none; }
+#line:focus-within .prompt .dir { color: var(--cool); }
+
+/* status bar, tmux-style */
+#bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; height: var(--bar-h);
+  display: flex; align-items: center; gap: 3ch; padding: 0 clamp(16px, 5vw, 56px);
+  background: var(--surface); border-top: 1px solid var(--line); font-size: 12.5px;
+}
+.brew { display: flex; align-items: center; gap: 1.2ch; color: var(--dim); white-space: nowrap; }
+.cup { width: 84px; height: 9px; border-radius: 2px; background: var(--bg); border: 1px solid var(--line); overflow: hidden; }
+.cup i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .5s linear; }
+.brew.awake #brew-text { color: var(--accent); }
+#bar nav { display: flex; gap: 6px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+#bar nav::-webkit-scrollbar { display: none; }
+#bar button {
+  font: inherit; color: var(--text); background: none; cursor: pointer; white-space: nowrap;
+  border: 1px solid var(--line); border-radius: 4px; padding: 5px 12px; min-height: 34px;
+}
+#bar button:hover { border-color: var(--accent); color: var(--accent); }
+#bar button:active { background: var(--accent); color: var(--bg); }
+
+@media (max-width: 640px) {
+  body { font-size: 13px; }
+  .cup { display: none; }
+  #bar { gap: 2ch; }
+  .rows { grid-template-columns: 1fr; gap: 0; }
+  .rows dd { margin-bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cup i { transition: none; }
+}
